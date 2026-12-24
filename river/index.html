@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>젠툰이 드리는 편지</title><meta name="theme-color" content="#bfe0fb"><link rel="icon" href="data:,"><link rel="preload" as="fetch" href="letter.bin?v=3386009282" crossorigin>
+<title>젠툰이 드리는 편지</title><meta name="theme-color" content="#bfe0fb"><link rel="icon" href="data:,"><link rel="preload" as="fetch" href="letter.bin?v=60cd9b409d" crossorigin>
 <style>#lock{min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;background:#bfe0fb;color:#2b1a52;font:17px/1.7 system-ui,sans-serif;word-break:keep-all}#lock form{display:flex;gap:8px;flex-wrap:wrap}#lock[data-wait] form{display:none}#lock input,#lock button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid #2b1a52}#lock input{background:#fff;color:#2b1a52;min-width:0}#lock button{background:#2b1a52;color:#fff}</style>
 </head><body><div id="lock" data-wait><p id="msg" role="status">편지를 여는 중입니다.</p><form id="f"><input id="k" aria-label="열쇠 글자" autocomplete="off" autocapitalize="none" spellcheck="false"><button>편지 열기</button></form></div>
 <script>
 (function(){
 var lock=document.getElementById('lock'),msg=document.getElementById('msg'),got=null;
-function get(){return got||(got=fetch('letter.bin?v=3386009282').then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}).catch(function(){got=null;throw Error('net')}))}
+function get(){return got||(got=fetch('letter.bin?v=60cd9b409d').then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}).catch(function(){got=null;throw Error('net')}))}
 async function open(key){
  var d=new Uint8Array(await get());
  var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
