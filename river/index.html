@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>젠툰이 드리는 편지</title><meta name="theme-color" content="#bfe0fb"><link rel="icon" href="data:,"><link rel="preload" as="fetch" href="letter.bin?v=3386009282" crossorigin>
+<style>#lock{min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;background:#bfe0fb;color:#2b1a52;font:17px/1.7 system-ui,sans-serif;word-break:keep-all}#lock form{display:flex;gap:8px;flex-wrap:wrap}#lock[data-wait] form{display:none}#lock input,#lock button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid #2b1a52}#lock input{background:#fff;color:#2b1a52;min-width:0}#lock button{background:#2b1a52;color:#fff}</style>
+</head><body><div id="lock" data-wait><p id="msg" role="status">편지를 여는 중입니다.</p><form id="f"><input id="k" aria-label="열쇠 글자" autocomplete="off" autocapitalize="none" spellcheck="false"><button>편지 열기</button></form></div>
+<script>
+(function(){
+var lock=document.getElementById('lock'),msg=document.getElementById('msg'),got=null;
+function get(){return got||(got=fetch('letter.bin?v=3386009282').then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}).catch(function(){got=null;throw Error('net')}))}
+async function open(key){
+ var d=new Uint8Array(await get());
+ var m=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']);
+ var k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:600000},m,{name:'AES-GCM',length:256},false,['decrypt']);
+ var p=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.subarray(28));
+ var n=new DataView(p).getUint32(0,true),o=JSON.parse(new TextDecoder().decode(new Uint8Array(p,4,n))),A={};
+ o.f.forEach(function(f){A[f[0]]=URL.createObjectURL(new Blob([new Uint8Array(p,4+n+f[2],f[3])],{type:f[1]}))});
+ window.ASSETS=A;document.body.innerHTML=o.h.replace(/img:(f-[a-z]|[a-z0-9]+)/g,function(x,q){return A[q]||x});
+ var s=document.createElement('script');s.textContent=o.j;document.body.appendChild(s);scrollTo(0,0);
+}
+function ask(e){lock.removeAttribute('data-wait');msg.textContent=!e?'함께 보내 드린 열쇠 글자를 입력하시면 편지가 열립니다.':e.message==='net'?'편지를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.':'열쇠 글자가 맞지 않습니다. 메일에 적힌 글자를 그대로 입력해 주세요.'}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();msg.textContent='편지를 여는 중입니다.';open(document.getElementById('k').value.trim().toLowerCase()).catch(ask)});
+var h=decodeURIComponent(location.hash.slice(1));
+if(h)open(h).catch(ask);else ask();
+})();
+</script></body></html>
